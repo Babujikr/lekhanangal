@@ -107,7 +107,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
   <div><div class="mono">ബന്ധപ്പെടുക</div><h2>ഒരു വിഷയത്തിൽ ലേഖനം വേണോ?</h2>
   <p class="sum">പ്രസിദ്ധീകരണങ്ങൾക്കും വായനക്കാർക്കും ലേഖനത്തിനായി ബന്ധപ്പെടാം. താഴെയുള്ള ബട്ടൺ അമർത്തിയാൽ സന്ദേശം തയ്യാറായി നിങ്ങളുടെ ഇ-മെയിലിൽ തുറക്കും; നിങ്ങളുടെ വിലാസത്തിൽ നിന്നുതന്നെ അയക്കാം.</p></div>
   <div><div class="cta"><a class="btn" id="mailto">ഇ-മെയിൽ അയക്കുക ✉</a><a class="sb" id="gmail" target="_blank" rel="noopener">Gmail-ൽ തുറക്കുക</a></div>
-  <small id="addr"></small></div>
+  <small id="addr"></small>
+  <div class="shr" id="soc" style="margin-top:20px"></div></div>
 </div></section>
 <footer>© ബാബുജി കെ.ആർ. · ലേഖനങ്ങളുടെ പൂർണ്ണരൂപം അതത് പ്രസിദ്ധീകരണങ്ങളുടെ വെബ്സൈറ്റിൽ വായിക്കാം.</footer>
 <script>
@@ -132,6 +133,8 @@ document.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.
 const MAIL="babujikr.vaikom@gmail.com",SUBJ="ലേഖനത്തിനായുള്ള അഭ്യർത്ഥന",BODY="നമസ്കാരം ബാബുജി,\n\nഞങ്ങളുടെ പ്രസിദ്ധീകരണം/സ്ഥാപനം: \nവിഷയം: \nവാക്കുകളുടെ എണ്ണം: \nസമർപ്പിക്കേണ്ട തീയതി: \n\nകൂടുതൽ വിവരങ്ങൾ:\n\nനന്ദി,\n";
 mailto.href=`mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
 gmail.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
+const SOC=[["fb","https://www.facebook.com/share/1G2eVKVyii/","Facebook-ൽ പിന്തുടരുക"],["ig","https://www.instagram.com/orupaavamjinn","Instagram-ൽ പിന്തുടരുക"],["tw","https://x.com/vaikombabuji","X (Twitter)-ൽ പിന്തുടരുക"]];
+soc.innerHTML="<span>പിന്തുടരുക</span>"+SOC.map(([c,h,n])=>`<a class="ib ${c}" target="_blank" rel="noopener" href="${h}" title="${n}" aria-label="${n}">${IC[c]}</a>`).join("");
 addr.textContent="ഇ-മെയിൽ: "+MAIL;
 const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt(a.date)}</span></div>`;
 
