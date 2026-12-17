@@ -85,14 +85,14 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 .about h2{font-weight:600;font-size:30px;margin:8px 0 10px}
 .about .bio{color:var(--ink);max-width:760px;line-height:1.95}
 .nav{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}.nav:hover{color:var(--acc)}
-#q{min-width:0}
+#q{min-width:0;margin-left:auto}.nav.c+#q{margin-left:0}
 @media(max-width:780px){.about .wrap{grid-template-columns:1fr}.about img{height:80px;width:auto}.nav.c{display:none}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
-  <a class="brand" href="#"><img class="bk" src="img/logo.png?v=3" alt="" height="38"><span class="n">ബാബുജി കെ.ആർ.</span></a>
-  <a class="nav" href="#about" style="margin-left:auto">ലേഖകൻ</a><a class="nav c" href="#contact">ബന്ധപ്പെടുക</a>
+  <a class="brand" href="#about" title="ലേഖകനെക്കുറിച്ച്"><img class="bk" src="img/logo.png?v=3" alt="" height="38"><span class="n">ബാബുജി കെ.ആർ.</span></a>
+  <a class="nav c" href="#contact" style="margin-left:auto">ബന്ധപ്പെടുക</a>
   <input id="q" type="search" placeholder="ലേഖനങ്ങൾ തിരയുക…">
   <button class="ico" id="th" title="ലൈറ്റ്/ഡാർക്ക്">☀</button>
 </div></div>
