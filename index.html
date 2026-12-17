@@ -25,7 +25,7 @@ a{color:inherit}
 .top .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .brand{font:600 20px Newsreader,"Noto Serif Malayalam",serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .bk{flex:none;height:38px;width:auto}.dot{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font:700 15px "Noto Serif Malayalam",serif}
-#q{flex:1;max-width:420px;margin-left:auto;font:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink)}
+#q{flex:1;max-width:360px;font:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink)}
 #q::placeholder{color:var(--mute)}
 .ico{border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
 .tabs{border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -80,11 +80,19 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 .contact .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .contact small{color:var(--mute);display:block;margin-top:10px;font-size:13.5px}
 @media(max-width:780px){.contact .wrap{grid-template-columns:1fr}}
+.about{border-top:1px solid var(--line)}
+.about .wrap{padding:46px 22px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.about h2{font-weight:600;font-size:30px;margin:8px 0 10px}
+.about .bio{color:var(--ink);max-width:760px;line-height:1.95}
+.nav{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}.nav:hover{color:var(--acc)}
+#q{min-width:0}
+@media(max-width:780px){.about .wrap{grid-template-columns:1fr}.about img{height:80px;width:auto}.nav.c{display:none}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="brand" href="#"><img class="bk" src="img/logo.png?v=3" alt="" height="38"><span class="n">ബാബുജി കെ.ആർ.</span></a>
+  <a class="nav" href="#about" style="margin-left:auto">ലേഖകൻ</a><a class="nav c" href="#contact">ബന്ധപ്പെടുക</a>
   <input id="q" type="search" placeholder="ലേഖനങ്ങൾ തിരയുക…">
   <button class="ico" id="th" title="ലൈറ്റ്/ഡാർക്ക്">☀</button>
 </div></div>
@@ -103,6 +111,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
     <select id="sort"><option value="new">പുതിയത് ആദ്യം</option><option value="old">പഴയത് ആദ്യം</option></select></div>
   <section class="grid" id="grid"></section>
 </main>
+<section class="about" id="about"><div class="wrap">
+  <img src="img/logo.png?v=3" alt="" height="110">
+  <div><div class="mono">ലേഖകനെക്കുറിച്ച്</div><h2>ബാബുജി കെ.ആർ.</h2>
+  <p class="bio">കോട്ടയം ജില്ലയിലെ വൈക്കം സ്വദേശിയായ സ്വതന്ത്ര നരവംശശാസ്ത്ര ഗവേഷകൻ. മദ്രാസ് സർവകലാശാലയിൽ നിന്ന് സാംസ്കാരിക നരവംശശാസ്ത്രത്തിൽ ബിരുദാനന്തര ബിരുദം. നീലഗിരി, വയനാട്, തമിഴ്നാട്ടിലെ തീരഗ്രാമങ്ങൾ എന്നിവിടങ്ങളിൽ ഫീൽഡ് പഠനം നടത്തി. കില, സി.എസ്.ഇ.എസ്, ആക്ഷൻ എയ്ഡ്, ഹ്യൂം സെൻ്റർ, ടോട്ടം റിസോഴ്സ് സെൻ്റർ തുടങ്ങിയ സ്ഥാപനങ്ങൾക്കായി ഗവേഷണം. രാഷ്ട്രീയ പരിസ്ഥിതി, വിദ്യാഭ്യാസം എന്നിവയിൽ അന്താരാഷ്ട്ര ജേണലുകളിൽ പ്രബന്ധങ്ങൾ. പതിനഞ്ച് വർഷമായി കേരള ശാസ്ത്ര സാഹിത്യ പരിഷത്ത് പ്രവർത്തകൻ; വിവിധ മലയാള പ്രസിദ്ധീകരണങ്ങളിൽ സ്ഥിരമായി എഴുതുന്നു.</p></div>
+</div></section>
 <section class="contact" id="contact"><div class="wrap">
   <div><div class="mono">ബന്ധപ്പെടുക</div><h2>ലേഖനം വേണോ? അഭിപ്രായം പറയാനുണ്ടോ?</h2>
   <p class="sum">പ്രസിദ്ധീകരണങ്ങൾക്കും വായനക്കാർക്കും ഒരു വിഷയത്തിൽ ലേഖനം ആവശ്യപ്പെടാം, വായിച്ച ലേഖനങ്ങളെക്കുറിച്ച് അഭിപ്രായം അറിയിക്കാം. ബട്ടൺ അമർത്തിയാൽ വിഷയം എഴുതിയ സന്ദേശം നിങ്ങളുടെ ഇ-മെയിലിൽ തയ്യാറായി തുറക്കും; നിങ്ങളുടെ വിലാസത്തിൽ നിന്നുതന്നെ അയക്കാം.</p></div>
