@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:.2s;text-decoration:none;flex:none}
 .ib svg{width:19px;height:19px}
 .ib:hover{transform:translateY(-2px);color:#fff;border-color:transparent}
-.ib.wa:hover{background:#25d366}.ib.fb:hover{background:#1877f2}.ib.tw:hover{background:#000}.ib.tg:hover{background:#27a7e7}.ib.ig:hover{background:linear-gradient(45deg,#f9a03c,#e1306c,#833ab4)}
+.ib.wa:hover{background:#25d366}.ib.fb:hover{background:#1877f2}.ib.tw:hover{background:#000}.ib.tg:hover{background:#27a7e7}.ib.ml:hover{background:var(--acc)}.ib.ig:hover{background:linear-gradient(45deg,#f9a03c,#e1306c,#833ab4)}
 .contact{border-top:1px solid var(--line);background:var(--bg2)}
 .contact .wrap{padding:44px 22px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
 .contact h2{font-weight:600;font-size:28px;line-height:1.4;margin:10px 0}
@@ -133,8 +133,9 @@ document.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.
 const MAIL="babujikr.vaikom@gmail.com",SUBJ="ലേഖനത്തിനായുള്ള അഭ്യർത്ഥന",BODY="നമസ്കാരം ബാബുജി,\n\nഞങ്ങളുടെ പ്രസിദ്ധീകരണം/സ്ഥാപനം: \nവിഷയം: \nവാക്കുകളുടെ എണ്ണം: \nസമർപ്പിക്കേണ്ട തീയതി: \n\nകൂടുതൽ വിവരങ്ങൾ:\n\nനന്ദി,\n";
 mailto.href=`mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
 gmail.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
-const SOC=[["fb","https://www.facebook.com/share/1G2eVKVyii/","Facebook-ൽ പിന്തുടരുക"],["ig","https://www.instagram.com/orupaavamjinn","Instagram-ൽ പിന്തുടരുക"],["tw","https://x.com/vaikombabuji","X (Twitter)-ൽ പിന്തുടരുക"]];
-soc.innerHTML="<span>പിന്തുടരുക</span>"+SOC.map(([c,h,n])=>`<a class="ib ${c}" target="_blank" rel="noopener" href="${h}" title="${n}" aria-label="${n}">${IC[c]}</a>`).join("");
+IC.ml='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>';
+const SOC=[["ml",mailto.href,"ഇ-മെയിൽ അയക്കുക"],["fb","https://www.facebook.com/share/1G2eVKVyii/","Facebook-ൽ പിന്തുടരുക"],["ig","https://www.instagram.com/orupaavamjinn","Instagram-ൽ പിന്തുടരുക"],["tw","https://x.com/vaikombabuji","X (Twitter)-ൽ പിന്തുടരുക"]];
+soc.innerHTML="<span>ബന്ധപ്പെടാം / പിന്തുടരാം</span>"+SOC.map(([c,h,n])=>`<a class="ib ${c}" ${c=="ml"?"":'target="_blank" rel="noopener"'} href="${h}" title="${n}" aria-label="${n}">${IC[c]}</a>`).join("");
 addr.textContent="ഇ-മെയിൽ: "+MAIL;
 const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt(a.date)}</span></div>`;
 
