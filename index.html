@@ -68,6 +68,7 @@ select{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid var(--lin
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);text-align:center;padding:28px 20px;font-size:14px}
 @media(max-width:780px){.feat{grid-template-columns:1fr}.feat .pic{min-height:220px}.feat .txt{padding:22px}body{font-size:16px}.brand span.n{display:none}}
+.hrt.on{color:#d6336c;border-color:#d6336c}.lc{font-size:.85rem;margin-left:-6px;min-width:10px;color:var(--ink)}.card,.feat{touch-action:manipulation;position:relative}.pop{position:absolute;left:50%;top:30%;font-size:80px;color:#d6336c;transform:translate(-50%,0);animation:pp .8s ease-out forwards;pointer-events:none}@keyframes pp{0%{opacity:0;transform:translate(-50%,10px) scale(.4)}30%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-30px) scale(1)}}
 .shr{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:nowrap}
 .shr>span{font-size:13px;color:var(--mute);margin-right:2px;white-space:nowrap}
 .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:.2s;text-decoration:none;flex:none}
@@ -138,11 +139,26 @@ const pic=(a,cls="")=>a.img?`<div class="pic ${cls}" style="background-image:url
 const btn=a=>a.link&&!a.dead?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">വെബ്സൈറ്റിൽ വായിക്കുക ↗</a>`:`<span class="na">വെബ് ലിങ്ക് ലഭ്യമല്ല</span>`;
 const th=document.getElementById("th");const sv=localStorage.t||"dark";document.documentElement.dataset.t=sv;th.textContent=sv=="dark"?"☀":"☾";th.onclick=()=>{const n=document.documentElement.dataset.t=="dark"?"light":"dark";document.documentElement.dataset.t=n;localStorage.t=n;th.textContent=n=="dark"?"☀":"☾"};
 
+const GC="";/*goatcounter code*/
+const LK=JSON.parse(localStorage.lk||"{}"),LC={};
+const hb=id=>`<button class="ib hrt${LK[id]?" on":""}" data-l="${id}" title="ഇഷ്ടപ്പെട്ടു" aria-label="ഇഷ്ടപ്പെട്ടു"><svg viewBox="0 0 24 24" fill="${LK[id]?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.500 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></button><span class="lc" data-c="${id}">${LC[id]>0?LC[id]:""}</span>`;
+const gcount=p=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,event:true})}catch(_){}};
+function setLike(id,card){if(LK[id]){delete LK[id]}else{LK[id]=1;gcount("like-"+id);if(LC[id]!=null)LC[id]++}
+ localStorage.lk=JSON.stringify(LK);
+ document.querySelectorAll(`[data-l="${id}"]`).forEach(b=>{b.classList.toggle("on",!!LK[id]);b.firstChild.setAttribute("fill",LK[id]?"currentColor":"none")});
+ document.querySelectorAll(`[data-c="${id}"]`).forEach(c=>c.textContent=LC[id]>0?LC[id]:"");
+ if(LK[id]&&card){const h=document.createElement("div");h.className="pop";h.textContent="\u2665";card.appendChild(h);setTimeout(()=>h.remove(),800)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-l]");if(b)return setLike(b.dataset.l);
+ const o=e.target.closest&&e.target.closest("a.btn");if(o){const c=o.closest("[data-a]");if(c)gcount("open-"+c.dataset.a)}});
+document.addEventListener("dblclick",e=>{const c=e.target.closest&&e.target.closest("[data-a]");if(!c||e.target.closest("a,button"))return;if(!LK[c.dataset.a])setLike(c.dataset.a,c)});
+if(GC){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GC+".goatcounter.com/count";document.head.appendChild(g);
+ const load=()=>DATA.forEach(a=>fetch("https://"+GC+".goatcounter.com/counter/like-"+a.id+".json").then(r=>r.ok?r.json():null).then(j=>{if(j){LC[a.id]=parseInt(String(j.count).replace(/\D/g,""))||0;document.querySelectorAll(`[data-c="${a.id}"]`).forEach(c=>c.textContent=LC[a.id]>0?LC[a.id]:"")}}).catch(()=>{}));
+ setTimeout(load,1200)}
 const SITE=location.origin+location.pathname;
 const shareUrl=a=>a.link||SITE;
 const IC={"wa": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/><path d=\"M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z\" fill=\"currentColor\" stroke=\"none\"/></svg>", "fb": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.4v3H10V21z\"/></svg>", "tw": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.2 3h2.9l-6.3 7.2L22 21h-5.8l-4.5-5.9L6.5 21H3.6l6.7-7.7L3 3h5.9l4.1 5.4zm-1 16.3h1.6L8.9 4.6H7.2z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M21.5 3 2.5 10.5l5.2 2 2 6.5 3-3.8 5.2 3.8zM9.300 12.300l8-5-6.200 6.200-.4 3z\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.2\" cy=\"6.8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>"};
 const shr=a=>{const u=encodeURIComponent(shareUrl(a)),x=encodeURIComponent(a.title);const L=(c,h,n)=>`<a class="ib ${c}" target="_blank" rel="noopener" href="${h}" title="${n}" aria-label="${n}">${IC[c]}</a>`;
-return `<div class="shr"><span>പങ്കിടുക</span>${L("wa","https://wa.me/?text="+x+"%20"+u,"WhatsApp")}${L("fb","https://www.facebook.com/sharer/sharer.php?u="+u,"Facebook")}${L("tw","https://twitter.com/intent/tweet?text="+x+"&url="+u,"X (Twitter)")}${L("tg","https://t.me/share/url?url="+u+"&text="+x,"Telegram")}<button class="ib ig" data-s="${esc(a.id)}" title="Instagram / മറ്റുള്ളവ" aria-label="Instagram / മറ്റുള്ളവ">${IC.ig}</button></div>`};
+return `<div class="shr"><span>പങ്കിടുക</span>${L("wa","https://wa.me/?text="+x+"%20"+u,"WhatsApp")}${L("fb","https://www.facebook.com/sharer/sharer.php?u="+u,"Facebook")}${L("tw","https://twitter.com/intent/tweet?text="+x+"&url="+u,"X (Twitter)")}${L("tg","https://t.me/share/url?url="+u+"&text="+x,"Telegram")}<button class="ib ig" data-s="${esc(a.id)}" title="Instagram / മറ്റുള്ളവ" aria-label="Instagram / മറ്റുള്ളവ">${IC.ig}</button>${hb(a.id)}</div>`};
 document.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.closest("[data-s]");const id=bt&&bt.dataset.s;if(!id)return;const a=DATA.find(x=>x.id===id),url=shareUrl(a);
   if(navigator.share){try{await navigator.share({title:a.title,text:a.title,url});return}catch(_){return}}
   try{await navigator.clipboard.writeText(a.title+" "+url);e.target.closest("button").title="ലിങ്ക് പകർത്തി ✓";alert("ലിങ്ക് പകർത്തി — ഇൻസ്റ്റഗ്രാമിൽ പേസ്റ്റ് ചെയ്യാം")}catch(_){prompt("ലിങ്ക് പകർത്തുക",url)}});
@@ -162,7 +178,7 @@ const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt
 
 function renderFeat(topic){
   const latest=DATA.find(a=>!topic||a.topic===topic);
-  document.getElementById("hero").innerHTML=`<article class="feat">${pic(latest)}</div>
+  document.getElementById("hero").innerHTML=`<article class="feat" data-a="${latest.id}">${pic(latest)}</div>
 <div class="txt"><span class="badge">ഏറ്റവും പുതിയത് · ${esc(latest.topic)}</span><h2>${esc(latest.title)}</h2>${meta(latest)}<p class="sum">${esc(latest.sum)}</p><div>${btn(latest)}</div>${shr(latest)}</div></article>`;
   return latest;
 }
@@ -179,7 +195,7 @@ function draw(){
   let L=DATA.filter(a=>(!yr.value||a.date.startsWith(yr.value))&&(!pb.value||a.pubg===pb.value)&&(!topSel||a.topic===topSel)&&a.id!==featured.id&&(!t||(a.title+a.sum+a.pubg).toLowerCase().includes(t)));
   L.sort((a,b)=>(a.date+a.id<b.date+b.id?-1:1)*(sort.value==="old"?1:-1));
   count.textContent=L.length+" ലേഖനങ്ങൾ";
-  grid.innerHTML=L.length?L.map(a=>`<article class="card">${pic(a)}<span class="tagp">${esc(a.topic)}</span></div>
+  grid.innerHTML=L.length?L.map(a=>`<article class="card" data-a="${a.id}">${pic(a)}<span class="tagp">${esc(a.topic)}</span></div>
   <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div>${shr(a)}</div></article>`).join(""):`<div class="empty">${topSel&&!q.value&&!yr.value&&!pb.value?"ഈ വിഷയത്തിൽ ഇപ്പോൾ ഇതു മാത്രം — പുതിയവ വരുമ്പോൾ ഇവിടെ ചേരും.":"ഒന്നും കണ്ടെത്തിയില്ല."}</div>`;
 }
 [q,yr,sort,pb].forEach(e=>e.addEventListener("input",draw));draw();
