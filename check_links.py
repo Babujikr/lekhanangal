@@ -50,6 +50,10 @@ def mail_body(items, reminder):
     return (f"പ്രിയ എഡിറ്റർ,\n\n{head}താഴെ പറയുന്ന ലേഖനങ്ങൾ മുമ്പ് ഈ വെബ് വിലാസങ്ങളിൽ ലഭ്യമായിരുന്നു; ഇപ്പോൾ തുറക്കുമ്പോൾ ലഭ്യമാകുന്നില്ല:\n\n{lines}\n\n"
             "ദയവായി ഇവ പുനഃസ്ഥാപിച്ചു തരികയോ പുതിയ ലിങ്ക് അറിയിക്കുകയോ ചെയ്യണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.\n\nസ്നേഹത്തോടെ,\nബാബുജി കെ.ആർ.\n")
 
+if "--test" in sys.argv:  # test mail to the sender account itself only
+    DRY = False; me = os.environ["GMAIL_USER"]
+    send(me, "പരീക്ഷണ മെയിൽ — ലേഖന ലിങ്ക് പരിശോധന", "ഇത് ഒരു പരീക്ഷണ മെയിൽ ആണ്. ഓട്ടോമാറ്റിക് മെയിൽ സംവിധാനം പ്രവർത്തിക്കുന്നു. എഡിറ്റർമാർക്ക് ഒന്നും അയച്ചിട്ടില്ല.")
+    print("test mail sent"); sys.exit(0)
 by_no = {r["no"]: r for r in rows}
 full_due = not ms["last_full"] or (today - dt.date.fromisoformat(ms["last_full"])).days >= FULL_EVERY or "--full" in sys.argv
 if full_due:

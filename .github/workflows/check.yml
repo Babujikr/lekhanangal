@@ -2,6 +2,8 @@ name: link-check
 on:
   schedule: [{cron: "17 4 * * *"}]   # daily; full check every 60 days, reminders after 3 days
   workflow_dispatch:
+    inputs:
+      test: {description: 'send test mail to myself only', default: 'no'}
 permissions:
   contents: write
 jobs:
@@ -10,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests
-      - run: python check_links.py
+      - run: python check_links.py ${{ github.event.inputs.test == 'yes' && '--test' || '' }}
         env:
           DRY_RUN: ${{ vars.DRY_RUN || '1' }}   # becomes 0 only when Babuji says so
           EDITORS_JSON: ${{ secrets.EDITORS_JSON }}
