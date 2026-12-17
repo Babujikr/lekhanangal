@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 <script>
 const DATA=/*DATA*/[];
 const ML=["ജനുവരി","ഫെബ്രുവരി","മാർച്ച്","ഏപ്രിൽ","മേയ്","ജൂൺ","ജൂലൈ","ഓഗസ്റ്റ്","സെപ്റ്റംബർ","ഒക്ടോബർ","നവംബർ","ഡിസംബർ"];
-const fmt=d=>{const p=d.split("-");return p.length==3?`${+p[2]} ${ML[p[1]-1]} ${p[0]}`:`${ML[p[1]-1]} ${p[0]}`};
+const fmt=d=>{const p=d.split("-");if(p.length==1)return p[0];return p.length==3?`${+p[2]} ${ML[p[1]-1]} ${p[0]}`:`${ML[p[1]-1]} ${p[0]}`};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const grads=["#7a1f1a,#c8891a","#1d3a4a,#3f8f9a","#3b2a54,#a24b6b","#23412e,#8aa33c","#4a2b12,#d0782b"];
 const hue=id=>grads[parseInt(id.slice(1))%grads.length];
