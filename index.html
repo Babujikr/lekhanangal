@@ -68,10 +68,12 @@ select{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid var(--lin
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);text-align:center;padding:28px 20px;font-size:14px}
 @media(max-width:780px){.feat{grid-template-columns:1fr}.feat .pic{min-height:220px}.feat .txt{padding:22px}body{font-size:16px}.brand span.n{display:none}}
-.shr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.shr>span{font-size:12.5px;color:var(--mute);margin-right:2px}
-.sb{font:500 12.5px Inter,"Noto Sans Malayalam",sans-serif;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:4px 11px;border-radius:99px;text-decoration:none;cursor:pointer;transition:.2s}
-.sb:hover{border-color:var(--acc);color:var(--acc)}
+.shr{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:nowrap}
+.shr>span{font-size:13px;color:var(--mute);margin-right:2px;white-space:nowrap}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:.2s;text-decoration:none;flex:none}
+.ib svg{width:19px;height:19px}
+.ib:hover{transform:translateY(-2px);color:#fff;border-color:transparent}
+.ib.wa:hover{background:#25d366}.ib.fb:hover{background:#1877f2}.ib.tw:hover{background:#000}.ib.tg:hover{background:#27a7e7}.ib.ig:hover{background:linear-gradient(45deg,#f9a03c,#e1306c,#833ab4)}
 .contact{border-top:1px solid var(--line);background:var(--bg2)}
 .contact .wrap{padding:44px 22px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
 .contact h2{font-weight:600;font-size:28px;line-height:1.4;margin:10px 0}
@@ -121,15 +123,12 @@ const th=document.getElementById("th");const sv=localStorage.t||"dark";document.
 
 const SITE=location.origin+location.pathname;
 const shareUrl=a=>a.link||SITE;
-const shr=a=>{const u=encodeURIComponent(shareUrl(a)),x=encodeURIComponent(a.title);return `<div class="shr"><span>പങ്കിടുക:</span>
-<a class="sb" target="_blank" rel="noopener" href="https://wa.me/?text=${x}%20${u}">WhatsApp</a>
-<a class="sb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
-<a class="sb" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${x}&url=${u}">X</a>
-<a class="sb" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${x}">Telegram</a>
-<button class="sb" data-s="${esc(a.id)}">Instagram / മറ്റുള്ളവ</button></div>`};
-document.addEventListener("click",async e=>{const id=e.target.dataset&&e.target.dataset.s;if(!id)return;const a=DATA.find(x=>x.id===id),url=shareUrl(a);
+const IC={"wa": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/><path d=\"M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z\" fill=\"currentColor\" stroke=\"none\"/></svg>", "fb": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.4v3H10V21z\"/></svg>", "tw": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18.2 3h2.9l-6.3 7.2L22 21h-5.8l-4.5-5.9L6.5 21H3.6l6.7-7.7L3 3h5.9l4.1 5.4zm-1 16.3h1.6L8.9 4.6H7.2z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M21.5 3 2.5 10.5l5.2 2 2 6.5 3-3.8 5.2 3.8zM9.300 12.300l8-5-6.200 6.200-.4 3z\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.2\" cy=\"6.8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>"};
+const shr=a=>{const u=encodeURIComponent(shareUrl(a)),x=encodeURIComponent(a.title);const L=(c,h,n)=>`<a class="ib ${c}" target="_blank" rel="noopener" href="${h}" title="${n}" aria-label="${n}">${IC[c]}</a>`;
+return `<div class="shr"><span>പങ്കിടുക</span>${L("wa","https://wa.me/?text="+x+"%20"+u,"WhatsApp")}${L("fb","https://www.facebook.com/sharer/sharer.php?u="+u,"Facebook")}${L("tw","https://twitter.com/intent/tweet?text="+x+"&url="+u,"X (Twitter)")}${L("tg","https://t.me/share/url?url="+u+"&text="+x,"Telegram")}<button class="ib ig" data-s="${esc(a.id)}" title="Instagram / മറ്റുള്ളവ" aria-label="Instagram / മറ്റുള്ളവ">${IC.ig}</button></div>`};
+document.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.closest("[data-s]");const id=bt&&bt.dataset.s;if(!id)return;const a=DATA.find(x=>x.id===id),url=shareUrl(a);
   if(navigator.share){try{await navigator.share({title:a.title,text:a.title,url});return}catch(_){return}}
-  try{await navigator.clipboard.writeText(a.title+" "+url);e.target.textContent="ലിങ്ക് പകർത്തി ✓"}catch(_){prompt("ലിങ്ക് പകർത്തുക",url)}});
+  try{await navigator.clipboard.writeText(a.title+" "+url);e.target.closest("button").title="ലിങ്ക് പകർത്തി ✓";alert("ലിങ്ക് പകർത്തി — ഇൻസ്റ്റഗ്രാമിൽ പേസ്റ്റ് ചെയ്യാം")}catch(_){prompt("ലിങ്ക് പകർത്തുക",url)}});
 const MAIL="babujikr.vaikom@gmail.com",SUBJ="ലേഖനത്തിനായുള്ള അഭ്യർത്ഥന",BODY="നമസ്കാരം ബാബുജി,\n\nഞങ്ങളുടെ പ്രസിദ്ധീകരണം/സ്ഥാപനം: \nവിഷയം: \nവാക്കുകളുടെ എണ്ണം: \nസമർപ്പിക്കേണ്ട തീയതി: \n\nകൂടുതൽ വിവരങ്ങൾ:\n\nനന്ദി,\n";
 mailto.href=`mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
 gmail.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
