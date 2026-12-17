@@ -23,7 +23,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .brand{font:600 20px Newsreader,"Noto Serif Malayalam",serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.dot{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font:700 15px "Noto Serif Malayalam",serif}
+.bk{flex:none}.dot{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font:700 15px "Noto Serif Malayalam",serif}
 #q{flex:1;max-width:420px;margin-left:auto;font:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink)}
 #q::placeholder{color:var(--mute)}
 .ico{border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
@@ -71,7 +71,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 </head>
 <body>
 <div class="top"><div class="wrap">
-  <a class="brand" href="#"><span class="dot">ബാ</span><span class="n">ബാബുജി കെ.ആർ.</span></a>
+  <a class="brand" href="#"><svg class="bk" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 5.5C6 4.1 7.1 3 8.5 3H25v21H8.5C7.1 24 6 25.1 6 26.5z" fill="#e11d48"/><path d="M6 26.5C6 25.1 7.1 24 8.5 24H25v3H8.5C7.1 27 6 27 6 26.5z" fill="#9f1239"/><rect x="9.5" y="7" width="12" height="2" rx="1" fill="#fff" opacity=".85"/><rect x="9.5" y="11" width="8" height="2" rx="1" fill="#fff" opacity=".6"/></svg><span class="n">ബാബുജി കെ.ആർ.</span></a>
   <input id="q" type="search" placeholder="ലേഖനങ്ങൾ തിരയുക…">
   <button class="ico" id="th" title="ലൈറ്റ്/ഡാർക്ക്">☀</button>
 </div></div>
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
 </div></section>
 <main class="wrap">
   <section id="hero"></section>
-  <div class="sh"><h2>എല്ലാ ലേഖനങ്ങളും</h2><span class="count" id="count"></span><span class="sp"></span>
+  <div class="sh"><h2 id="hd">എല്ലാ ലേഖനങ്ങളും</h2><span class="count" id="count"></span><span class="sp"></span>
     <select id="yr"><option value="">എല്ലാ വർഷവും</option></select>
     <select id="pb"><option value="">എല്ലാ പ്രസിദ്ധീകരണവും</option></select>
     <select id="sort"><option value="new">പുതിയത് ആദ്യം</option><option value="old">പഴയത് ആദ്യം</option></select></div>
@@ -103,24 +103,27 @@ const btn=a=>a.link&&!a.dead?`<a class="btn" href="${a.link}" target="_blank" re
 const th=document.getElementById("th");const sv=localStorage.t||"dark";document.documentElement.dataset.t=sv;th.textContent=sv=="dark"?"☀":"☾";th.onclick=()=>{const n=document.documentElement.dataset.t=="dark"?"light":"dark";document.documentElement.dataset.t=n;localStorage.t=n;th.textContent=n=="dark"?"☀":"☾"};
 const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt(a.date)}</span></div>`;
 
-const latest=DATA[0];
-document.getElementById("hero").innerHTML=`<article class="feat">${pic(latest)}</div>
+function renderFeat(topic){
+  const latest=DATA.find(a=>!topic||a.topic===topic);
+  document.getElementById("hero").innerHTML=`<article class="feat">${pic(latest)}</div>
 <div class="txt"><span class="badge">ഏറ്റവും പുതിയത് · ${esc(latest.topic)}</span><h2>${esc(latest.title)}</h2>${meta(latest)}<p class="sum">${esc(latest.sum)}</p><div>${btn(latest)}</div></div></article>`;
-
+  return latest;
+}
+let featured=renderFeat("");
 const yrs=[...new Set(DATA.map(a=>a.date.slice(0,4)))].sort().reverse();
 yr.innerHTML+=yrs.map(y=>`<option>${y}</option>`).join("");
 const pubs=[...new Set(DATA.map(a=>a.pubg))];pb.innerHTML+=pubs.map(p=>`<option>${esc(p)}</option>`).join("");
 const tops=[...new Set(DATA.map(a=>a.topic))];let topSel="";
 tabs.innerHTML=`<span class="tab on" data-p="">എല്ലാം</span>`+tops.map(p=>`<span class="tab" data-p="${esc(p)}">${esc(p)}</span>`).join("");
-tabs.onclick=e=>{if(e.target.dataset.p===undefined)return;topSel=e.target.dataset.p;[...tabs.children].forEach(c=>c.classList.toggle("on",c===e.target));draw()};
+tabs.onclick=e=>{if(e.target.dataset.p===undefined)return;topSel=e.target.dataset.p;featured=renderFeat(topSel);document.getElementById("hd").textContent=topSel?topSel+" ലേഖനങ്ങൾ":"എല്ലാ ലേഖനങ്ങളും";[...tabs.children].forEach(c=>c.classList.toggle("on",c===e.target));draw()};
 stats.innerHTML=`<div><b>${DATA.length}</b>ലേഖനങ്ങൾ</div><div><b>${pubs.length}</b>പ്രസിദ്ധീകരണങ്ങൾ</div><div><b>${yrs[yrs.length-1]}–${yrs[0]}</b>കാലയളവ്</div>`;
 function draw(){
   const t=q.value.trim().toLowerCase();
-  let L=DATA.filter(a=>(!yr.value||a.date.startsWith(yr.value))&&(!pb.value||a.pubg===pb.value)&&(!topSel||a.topic===topSel)&&(!t||(a.title+a.sum+a.pubg).toLowerCase().includes(t)));
+  let L=DATA.filter(a=>(!yr.value||a.date.startsWith(yr.value))&&(!pb.value||a.pubg===pb.value)&&(!topSel||a.topic===topSel)&&a.id!==featured.id&&(!t||(a.title+a.sum+a.pubg).toLowerCase().includes(t)));
   L.sort((a,b)=>(a.date+a.id<b.date+b.id?-1:1)*(sort.value==="old"?1:-1));
   count.textContent=L.length+" ലേഖനങ്ങൾ";
   grid.innerHTML=L.length?L.map(a=>`<article class="card">${pic(a)}<span class="tagp">${esc(a.topic)}</span></div>
-  <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div></div></article>`).join(""):`<div class="empty">ഒന്നും കണ്ടെത്തിയില്ല.</div>`;
+  <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div></div></article>`).join(""):`<div class="empty">${topSel&&!q.value&&!yr.value&&!pb.value?"ഈ വിഷയത്തിൽ ഇപ്പോൾ ഇതു മാത്രം — പുതിയവ വരുമ്പോൾ ഇവിടെ ചേരും.":"ഒന്നും കണ്ടെത്തിയില്ല."}</div>`;
 }
 [q,yr,sort,pb].forEach(e=>e.addEventListener("input",draw));draw();
 </script>
