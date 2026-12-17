@@ -13,6 +13,7 @@ jobs:
       - run: python check_links.py
         env:
           DRY_RUN: ${{ vars.DRY_RUN || '1' }}   # becomes 0 only when Babuji says so
+          EDITORS_JSON: ${{ secrets.EDITORS_JSON }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       - run: |

@@ -18,7 +18,8 @@ BAD = re.compile(r"(page not found|404|പേജ് കണ്ടെത്താ�
 today = dt.date.today()
 PUB = {"Chintha":"ചിന്ത","ചിന്ത വാരിക":"ചിന്ത","ചിന്ത വീക്കിലി":"ചിന്ത","The Cue":"ദി ക്യൂ","Left Views":"ദി ലെഫ്റ്റ് വ്യൂസ്","The Left Views":"ദി ലെഫ്റ്റ് വ്യൂസ്"}
 rows = list(csv.DictReader(CSV.open(encoding="utf-8-sig")))
-ed = {r["publisher_group"]: r for r in csv.DictReader((W/"publishers.csv").open(encoding="utf-8"))}
+ed = ({k: {"editor_email": v} for k, v in json.loads(os.environ["EDITORS_JSON"]).items()} if os.environ.get("EDITORS_JSON")
+      else {r["publisher_group"]: r for r in csv.DictReader((W/"publishers.csv").open(encoding="utf-8"))})
 st = json.loads(ST.read_text()) if ST.exists() else {}
 ms = json.loads(MS.read_text()) if MS.exists() else {"last_full": "", "broken": {}}
 
