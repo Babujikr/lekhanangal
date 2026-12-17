@@ -139,7 +139,7 @@ const pic=(a,cls="")=>a.img?`<div class="pic ${cls}" style="background-image:url
 const btn=a=>a.link&&!a.dead?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">വെബ്സൈറ്റിൽ വായിക്കുക ↗</a>`:`<span class="na">വെബ് ലിങ്ക് ലഭ്യമല്ല</span>`;
 const th=document.getElementById("th");const sv=localStorage.t||"dark";document.documentElement.dataset.t=sv;th.textContent=sv=="dark"?"☀":"☾";th.onclick=()=>{const n=document.documentElement.dataset.t=="dark"?"light":"dark";document.documentElement.dataset.t=n;localStorage.t=n;th.textContent=n=="dark"?"☀":"☾"};
 
-const GC="";/*goatcounter code*/
+const GC="babujikr";/*goatcounter code*/
 const LK=JSON.parse(localStorage.lk||"{}"),LC={};
 const hb=id=>`<button class="ib hrt${LK[id]?" on":""}" data-l="${id}" title="ഇഷ്ടപ്പെട്ടു" aria-label="ഇഷ്ടപ്പെട്ടു"><svg viewBox="0 0 24 24" fill="${LK[id]?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.500 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></button><span class="lc" data-c="${id}">${LC[id]>0?LC[id]:""}</span>`;
 const gcount=p=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,event:true})}catch(_){}};
