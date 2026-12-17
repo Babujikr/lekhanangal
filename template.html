@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ബാബുജി കെ.ആർ. — ലേഖനങ്ങൾ</title>
+<meta name="description" content="ബാബുജി കെ.ആർ. എഴുതിയ ലേഖനങ്ങൾ — ഏറ്റവും പുതിയത് മുതൽ.">
+<meta property="og:title" content="ബാബുജി കെ.ആർ. — ലേഖനങ്ങൾ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400\&family=Inter:wght@400;500;600\&family=JetBrains+Mono:wght@500\&family=Noto+Serif+Malayalam:wght@400;600\&family=Noto+Sans+Malayalam:wght@400;500;600\&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1614;--bg2:#221d1a;--card:#2c2724;--line:#443b36;--ink:#efeceb;--mute:#a79d96;--acc:#e11d48;--acc2:#be123c;--glow:rgba(190,18,60,.28)}
+[data-t=light]{--bg:#faf6f1;--bg2:#f1eae2;--card:#fffdfa;--line:#e3d8cc;--ink:#231c19;--mute:#76695f;--glow:rgba(190,18,60,.12)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 Inter,"Noto Sans Malayalam",system-ui,sans-serif;-webkit-text-size-adjust:100%;transition:background .3s,color .3s}
+.serif,h1,h2,h3{font-family:Newsreader,"Noto Serif Malayalam",Georgia,serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font:500 12.5px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{font:600 20px Newsreader,"Noto Serif Malayalam",serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.dot{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font:700 15px "Noto Serif Malayalam",serif}
+#q{flex:1;max-width:420px;margin-left:auto;font:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink)}
+#q::placeholder{color:var(--mute)}
+.ico{border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+.tabs{border-bottom:1px solid var(--line);background:var(--bg2)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{white-space:nowrap;padding:12px 14px;font:500 12.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--acc);border-color:var(--acc)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 15% 0%,var(--glow),transparent 70%)}
+.hero .wrap{padding:54px 22px 56px}
+.hero h1{font-weight:600;font-size:clamp(34px,5.4vw,60px);line-height:1.25;margin:14px 0 12px}
+.hero p.tag{color:var(--mute);font-size:19px;max-width:620px}
+.stats{display:flex;gap:28px;margin-top:22px;color:var(--mute);font-size:14.5px;flex-wrap:wrap}.stats b{color:var(--ink);font:600 26px Newsreader,serif;display:block;line-height:1.1}
+/* featured */
+.feat{margin:-26px 0 6px;position:relative;display:grid;grid-template-columns:1.15fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+.feat .pic{min-height:340px;background:center/cover}
+.feat .txt{padding:34px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.badge{align-self:flex-start;background:var(--acc);color:#fff;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;padding:5px 12px;border-radius:99px;text-transform:uppercase}
+.feat h2{font-weight:600;font-size:clamp(25px,3vw,36px);line-height:1.4}
+.meta{color:var(--mute);font-size:14.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.meta b{color:var(--ink);font-weight:600}
+.sum{color:var(--mute)}
+.btn{display:inline-block;background:var(--acc2);color:#fff;text-decoration:none;font-weight:600;padding:10px 22px;border-radius:99px;font-size:15.5px;transition:.2s}
+.btn:hover{background:var(--acc);transform:translateY(-1px)}
+.na{display:inline-block;color:var(--mute);border:1px dashed var(--line);padding:8px 18px;border-radius:99px;font-size:14.5px}
+/* section head */
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:44px 0 20px}
+.sh h2{font-weight:600;font-size:28px}
+.sh .sp{flex:1}
+select{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink)}
+.count{color:var(--mute);font-size:14px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;padding-bottom:70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc2);box-shadow:0 20px 40px -26px var(--acc2)}
+.card .pic{aspect-ratio:4/3;background:center/cover;position:relative}
+.card .pic.gen{display:flex;align-items:flex-end;padding:14px;color:#fff;font:600 18px/1.45 Newsreader,"Noto Serif Malayalam",serif}
+.tagp{position:absolute;left:12px;top:12px;background:var(--acc);color:#fff;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;padding:4px 10px;border-radius:99px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-weight:600;font-size:19px;line-height:1.5}
+.card .sum{font-size:14.5px;line-height:1.7;flex:1}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:780px){.feat{grid-template-columns:1fr}.feat .pic{min-height:220px}.feat .txt{padding:22px}body{font-size:16px}.brand span.n{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="dot">ബാ</span><span class="n">ബാബുജി കെ.ആർ.</span></a>
+  <input id="q" type="search" placeholder="ലേഖനങ്ങൾ തിരയുക…">
+  <button class="ico" id="th" title="ലൈറ്റ്/ഡാർക്ക്">☀</button>
+</div></div>
+<div class="tabs"><div class="wrap" id="tabs"></div></div>
+<section class="hero"><div class="wrap">
+  <div class="mono">babuji k.r. · ലേഖനങ്ങൾ</div>
+  <h1>അറിവും അനുഭവവും,<br>അക്ഷരങ്ങളിൽ.</h1>
+  <p class="tag">സമ്പദ്‌വ്യവസ്ഥ, രാഷ്ട്രീയം, സമൂഹം, ചരിത്രം — വിവിധ പ്രസിദ്ധീകരണങ്ങളിൽ വന്ന ലേഖനങ്ങൾ ഒരിടത്ത്.</p>
+  <div class="stats" id="stats"></div>
+</div></section>
+<main class="wrap">
+  <section id="hero"></section>
+  <div class="sh"><h2>എല്ലാ ലേഖനങ്ങളും</h2><span class="count" id="count"></span><span class="sp"></span>
+    <select id="yr"><option value="">എല്ലാ വർഷവും</option></select>
+    <select id="pb"><option value="">എല്ലാ പ്രസിദ്ധീകരണവും</option></select>
+    <select id="sort"><option value="new">പുതിയത് ആദ്യം</option><option value="old">പഴയത് ആദ്യം</option></select></div>
+  <section class="grid" id="grid"></section>
+</main>
+<footer>© ബാബുജി കെ.ആർ. · ലേഖനങ്ങളുടെ പൂർണ്ണരൂപം അതത് പ്രസിദ്ധീകരണങ്ങളുടെ വെബ്സൈറ്റിൽ വായിക്കാം.</footer>
+<script>
+const DATA=/*DATA*/[];
+const ML=["ജനുവരി","ഫെബ്രുവരി","മാർച്ച്","ഏപ്രിൽ","മേയ്","ജൂൺ","ജൂലൈ","ഓഗസ്റ്റ്","സെപ്റ്റംബർ","ഒക്ടോബർ","നവംബർ","ഡിസംബർ"];
+const fmt=d=>{const p=d.split("-");return p.length==3?`${+p[2]} ${ML[p[1]-1]} ${p[0]}`:`${ML[p[1]-1]} ${p[0]}`};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grads=["#7a1f1a,#c8891a","#1d3a4a,#3f8f9a","#3b2a54,#a24b6b","#23412e,#8aa33c","#4a2b12,#d0782b"];
+const hue=id=>grads[parseInt(id.slice(1))%grads.length];
+const pic=(a,cls="")=>a.img?`<div class="pic ${cls}" style="background-image:url('${a.img}')">`:`<div class="pic gen ${cls}" style="background:linear-gradient(135deg,${hue(a.id)})">${esc(a.title.slice(0,46))}`;
+const btn=a=>a.link&&!a.dead?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">വെബ്സൈറ്റിൽ വായിക്കുക ↗</a>`:`<span class="na">വെബ് ലിങ്ക് ലഭ്യമല്ല</span>`;
+const th=document.getElementById("th");const sv=localStorage.t||"dark";document.documentElement.dataset.t=sv;th.textContent=sv=="dark"?"☀":"☾";th.onclick=()=>{const n=document.documentElement.dataset.t=="dark"?"light":"dark";document.documentElement.dataset.t=n;localStorage.t=n;th.textContent=n=="dark"?"☀":"☾"};
+const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt(a.date)}</span></div>`;
+
+const latest=DATA[0];
+document.getElementById("hero").innerHTML=`<article class="feat">${pic(latest)}</div>
+<div class="txt"><span class="badge">ഏറ്റവും പുതിയത് · ${esc(latest.topic)}</span><h2>${esc(latest.title)}</h2>${meta(latest)}<p class="sum">${esc(latest.sum)}</p><div>${btn(latest)}</div></div></article>`;
+
+const yrs=[...new Set(DATA.map(a=>a.date.slice(0,4)))].sort().reverse();
+yr.innerHTML+=yrs.map(y=>`<option>${y}</option>`).join("");
+const pubs=[...new Set(DATA.map(a=>a.pubg))];pb.innerHTML+=pubs.map(p=>`<option>${esc(p)}</option>`).join("");
+const tops=[...new Set(DATA.map(a=>a.topic))];let topSel="";
+tabs.innerHTML=`<span class="tab on" data-p="">എല്ലാം</span>`+tops.map(p=>`<span class="tab" data-p="${esc(p)}">${esc(p)}</span>`).join("");
+tabs.onclick=e=>{if(e.target.dataset.p===undefined)return;topSel=e.target.dataset.p;[...tabs.children].forEach(c=>c.classList.toggle("on",c===e.target));draw()};
+stats.innerHTML=`<div><b>${DATA.length}</b>ലേഖനങ്ങൾ</div><div><b>${pubs.length}</b>പ്രസിദ്ധീകരണങ്ങൾ</div><div><b>${yrs[yrs.length-1]}–${yrs[0]}</b>കാലയളവ്</div>`;
+function draw(){
+  const t=q.value.trim().toLowerCase();
+  let L=DATA.filter(a=>(!yr.value||a.date.startsWith(yr.value))&&(!pb.value||a.pubg===pb.value)&&(!topSel||a.topic===topSel)&&(!t||(a.title+a.sum+a.pubg).toLowerCase().includes(t)));
+  L.sort((a,b)=>(a.date+a.id<b.date+b.id?-1:1)*(sort.value==="old"?1:-1));
+  count.textContent=L.length+" ലേഖനങ്ങൾ";
+  grid.innerHTML=L.length?L.map(a=>`<article class="card">${pic(a)}<span class="tagp">${esc(a.topic)}</span></div>
+  <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div></div></article>`).join(""):`<div class="empty">ഒന്നും കണ്ടെത്തിയില്ല.</div>`;
+}
+[q,yr,sort,pb].forEach(e=>e.addEventListener("input",draw));draw();
+</script>
+</body>
+</html>
