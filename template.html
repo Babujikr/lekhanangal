@@ -68,6 +68,16 @@ select{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid var(--lin
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);text-align:center;padding:28px 20px;font-size:14px}
 @media(max-width:780px){.feat{grid-template-columns:1fr}.feat .pic{min-height:220px}.feat .txt{padding:22px}body{font-size:16px}.brand span.n{display:none}}
+.shr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.shr>span{font-size:12.5px;color:var(--mute);margin-right:2px}
+.sb{font:500 12.5px Inter,"Noto Sans Malayalam",sans-serif;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:4px 11px;border-radius:99px;text-decoration:none;cursor:pointer;transition:.2s}
+.sb:hover{border-color:var(--acc);color:var(--acc)}
+.contact{border-top:1px solid var(--line);background:var(--bg2)}
+.contact .wrap{padding:44px 22px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+.contact h2{font-weight:600;font-size:28px;line-height:1.4;margin:10px 0}
+.contact .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.contact small{color:var(--mute);display:block;margin-top:10px;font-size:13.5px}
+@media(max-width:780px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -91,6 +101,12 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mute);
     <select id="sort"><option value="new">പുതിയത് ആദ്യം</option><option value="old">പഴയത് ആദ്യം</option></select></div>
   <section class="grid" id="grid"></section>
 </main>
+<section class="contact" id="contact"><div class="wrap">
+  <div><div class="mono">ബന്ധപ്പെടുക</div><h2>ഒരു വിഷയത്തിൽ ലേഖനം വേണോ?</h2>
+  <p class="sum">പ്രസിദ്ധീകരണങ്ങൾക്കും വായനക്കാർക്കും ലേഖനത്തിനായി ബന്ധപ്പെടാം. താഴെയുള്ള ബട്ടൺ അമർത്തിയാൽ സന്ദേശം തയ്യാറായി നിങ്ങളുടെ ഇ-മെയിലിൽ തുറക്കും; നിങ്ങളുടെ വിലാസത്തിൽ നിന്നുതന്നെ അയക്കാം.</p></div>
+  <div><div class="cta"><a class="btn" id="mailto">ഇ-മെയിൽ അയക്കുക ✉</a><a class="sb" id="gmail" target="_blank" rel="noopener">Gmail-ൽ തുറക്കുക</a></div>
+  <small id="addr"></small></div>
+</div></section>
 <footer>© ബാബുജി കെ.ആർ. · ലേഖനങ്ങളുടെ പൂർണ്ണരൂപം അതത് പ്രസിദ്ധീകരണങ്ങളുടെ വെബ്സൈറ്റിൽ വായിക്കാം.</footer>
 <script>
 const DATA=/*DATA*/[];
@@ -102,12 +118,28 @@ const hue=id=>grads[parseInt(id.slice(1))%grads.length];
 const pic=(a,cls="")=>a.img?`<div class="pic ${cls}" style="background-image:url('${a.img}')">`:`<div class="pic gen ${cls}" style="background:linear-gradient(135deg,${hue(a.id)})">${esc(a.title.slice(0,46))}`;
 const btn=a=>a.link&&!a.dead?`<a class="btn" href="${a.link}" target="_blank" rel="noopener">വെബ്സൈറ്റിൽ വായിക്കുക ↗</a>`:`<span class="na">വെബ് ലിങ്ക് ലഭ്യമല്ല</span>`;
 const th=document.getElementById("th");const sv=localStorage.t||"dark";document.documentElement.dataset.t=sv;th.textContent=sv=="dark"?"☀":"☾";th.onclick=()=>{const n=document.documentElement.dataset.t=="dark"?"light":"dark";document.documentElement.dataset.t=n;localStorage.t=n;th.textContent=n=="dark"?"☀":"☾"};
+
+const SITE=location.origin+location.pathname;
+const shareUrl=a=>a.link||SITE;
+const shr=a=>{const u=encodeURIComponent(shareUrl(a)),x=encodeURIComponent(a.title);return `<div class="shr"><span>പങ്കിടുക:</span>
+<a class="sb" target="_blank" rel="noopener" href="https://wa.me/?text=${x}%20${u}">WhatsApp</a>
+<a class="sb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
+<a class="sb" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${x}&url=${u}">X</a>
+<a class="sb" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${x}">Telegram</a>
+<button class="sb" data-s="${esc(a.id)}">Instagram / മറ്റുള്ളവ</button></div>`};
+document.addEventListener("click",async e=>{const id=e.target.dataset&&e.target.dataset.s;if(!id)return;const a=DATA.find(x=>x.id===id),url=shareUrl(a);
+  if(navigator.share){try{await navigator.share({title:a.title,text:a.title,url});return}catch(_){return}}
+  try{await navigator.clipboard.writeText(a.title+" "+url);e.target.textContent="ലിങ്ക് പകർത്തി ✓"}catch(_){prompt("ലിങ്ക് പകർത്തുക",url)}});
+const MAIL="babujikr.vaikom@gmail.com",SUBJ="ലേഖനത്തിനായുള്ള അഭ്യർത്ഥന",BODY="നമസ്കാരം ബാബുജി,\n\nഞങ്ങളുടെ പ്രസിദ്ധീകരണം/സ്ഥാപനം: \nവിഷയം: \nവാക്കുകളുടെ എണ്ണം: \nസമർപ്പിക്കേണ്ട തീയതി: \n\nകൂടുതൽ വിവരങ്ങൾ:\n\nനന്ദി,\n";
+mailto.href=`mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
+gmail.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(BODY)}`;
+addr.textContent="ഇ-മെയിൽ: "+MAIL;
 const meta=a=>`<div class="meta"><b>${esc(a.pubg)}</b><span>·</span><span>${fmt(a.date)}</span></div>`;
 
 function renderFeat(topic){
   const latest=DATA.find(a=>!topic||a.topic===topic);
   document.getElementById("hero").innerHTML=`<article class="feat">${pic(latest)}</div>
-<div class="txt"><span class="badge">ഏറ്റവും പുതിയത് · ${esc(latest.topic)}</span><h2>${esc(latest.title)}</h2>${meta(latest)}<p class="sum">${esc(latest.sum)}</p><div>${btn(latest)}</div></div></article>`;
+<div class="txt"><span class="badge">ഏറ്റവും പുതിയത് · ${esc(latest.topic)}</span><h2>${esc(latest.title)}</h2>${meta(latest)}<p class="sum">${esc(latest.sum)}</p><div>${btn(latest)}</div>${shr(latest)}</div></article>`;
   return latest;
 }
 let featured=renderFeat("");
@@ -124,7 +156,7 @@ function draw(){
   L.sort((a,b)=>(a.date+a.id<b.date+b.id?-1:1)*(sort.value==="old"?1:-1));
   count.textContent=L.length+" ലേഖനങ്ങൾ";
   grid.innerHTML=L.length?L.map(a=>`<article class="card">${pic(a)}<span class="tagp">${esc(a.topic)}</span></div>
-  <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div></div></article>`).join(""):`<div class="empty">${topSel&&!q.value&&!yr.value&&!pb.value?"ഈ വിഷയത്തിൽ ഇപ്പോൾ ഇതു മാത്രം — പുതിയവ വരുമ്പോൾ ഇവിടെ ചേരും.":"ഒന്നും കണ്ടെത്തിയില്ല."}</div>`;
+  <div class="body"><h3>${esc(a.title)}</h3>${meta(a)}<p class="sum">${esc(a.sum)}</p><div>${btn(a)}</div>${shr(a)}</div></article>`).join(""):`<div class="empty">${topSel&&!q.value&&!yr.value&&!pb.value?"ഈ വിഷയത്തിൽ ഇപ്പോൾ ഇതു മാത്രം — പുതിയവ വരുമ്പോൾ ഇവിടെ ചേരും.":"ഒന്നും കണ്ടെത്തിയില്ല."}</div>`;
 }
 [q,yr,sort,pb].forEach(e=>e.addEventListener("input",draw));draw();
 </script>
